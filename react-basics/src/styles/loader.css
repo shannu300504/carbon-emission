@@ -1,0 +1,33 @@
+.loader-screen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#2ecc71,#27ae60);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+  color:white;
+}
+
+/* spinning leaf circle */
+.spinner{
+  width:70px;
+  height:70px;
+  border:6px solid rgba(255,255,255,0.2);
+  border-top:6px solid white;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+.loader-text{
+  margin-top:20px;
+  font-size:20px;
+  letter-spacing:1px;
+}

@@ -1,0 +1,101 @@
+:root {
+  --primary: #2ecc71;
+  --secondary: #27ae60;
+  --dark: #145a32;
+  --light: #eafaf1;
+  --accent: #1abc9c;
+  --text: #1e272e;
+}
+
+/* Reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Body */
+body{
+  background: linear-gradient(135deg, #eafaf1, #d5f5e3);
+  color: var(--text);
+}
+
+/* Container */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+/* Headings */
+h1{
+  color: var(--dark);
+  margin-bottom:20px;
+  text-align:center;
+}
+
+/* Card style */
+.card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* Buttons */
+button{
+  background: var(--primary);
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:16px;
+  transition:.3s;
+}
+
+button:hover{
+  background: var(--secondary);
+}
+
+/* Inputs */
+input,select{
+  width:100%;
+  padding:12px;
+  margin:12px 0;
+  border-radius:8px;
+  border:1px solid #dcdde1;
+  outline:none;
+}
+
+input:focus, select:focus{
+  border-color: var(--primary);
+}
+.footprint-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  opacity:0.07;
+  background-image:
+    url("https://www.svgrepo.com/show/48435/footprint.svg"),
+    url("https://www.svgrepo.com/show/48435/footprint.svg"),
+    url("https://www.svgrepo.com/show/48435/footprint.svg");
+    
+  background-repeat:no-repeat;
+  background-position:
+    10% 20%,
+    80% 40%,
+    40% 80%;
+    
+  background-size:
+    120px,
+    150px,
+    100px;
+}
