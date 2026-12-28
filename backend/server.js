@@ -39,7 +39,7 @@ const logger = pino({
 app.use(helmet());
 
 // 2. Strict CORS Policy
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || "http://localhost:5173")
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || "http://localhost:3000")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -112,7 +112,7 @@ const getActivityByIdStmt = db.prepare(
 );
 const countActivitiesStmt = db.prepare("SELECT COUNT(*) AS cnt FROM activities");
 const listActivitiesStmt = db.prepare(
-  "SELECT id, activity, value, emission, created_at FROM activities ORDER BY id DESC LIMIT ? OFFSET ?"
+  "SELECT id, activity, value, emission, created_at FROM activities ORDER BY id ASC LIMIT ? OFFSET ?"
 );
 const totalEmissionStmt = db.prepare(
   "SELECT COALESCE(SUM(emission), 0) AS total FROM activities"
