@@ -409,14 +409,34 @@ body {
 .activity-list-wrapper {
   display: block;
   width: 100%;
-  max-width: 100%;
+  max-width: calc(100vw - 280px);
+  max-height: 420px; /* Caps table height so it scrolls vertically inside the card */
   overflow-x: auto;
+  overflow-y: auto; /* Enables internal vertical scrolling */
   -webkit-overflow-scrolling: touch;
   margin-top: 16px;
+  padding-right: 4px;
+  height: calc(100vh - 220px); /* Prevents scrollbar from overlapping Delete button */
+  height:auto;
+}
+
+
+/* Keeps the black header pills pinned at the top while rows scroll */
+.activity-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .activity-list-wrapper {
+    max-width: calc(100vw - 60px);
+    max-height: 360px; /* Slightly shorter scroll box on mobile screens */
+  }
 }
 
 .activity-table {
-  width: 100%;
+  width: 100%; 
   min-width: 600px; /* Scrolls cleanly inside .activity-list-wrapper instead of breaking page */
   border-collapse: separate;
   border-spacing: 0 10px;
@@ -443,3 +463,77 @@ body {
     height: 300px;
   }
 }
+/* ================= EMISSION CHART (NO VERTICAL PAGE SCROLL) ================= */
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: calc(100vh - 220px); /* Fits cleanly inside laptop/desktop screen without vertical scroll */
+  min-height: 280px;
+  max-height: 520px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .chart-container {
+    height: calc(100vh - 250px); /* Accounts for top mobile navbar + heading + card padding */
+    min-height: 240px;
+    max-height: 360px;
+  }
+}
+.card:last-child {
+  margin-bottom: 0;
+}
+
+
+
+.activity-list-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.activity-list-wrapper::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.activity-list-wrapper::-webkit-scrollbar-thumb {
+  background: #0d0d0d;
+  border-radius: 8px;
+}
+/* ================= HOME DASHBOARD ================= */
+.page-title {
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #4b5563;
+  margin: 0;
+}
+
+.stat-value {
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 800;
+  color: #05a22f;
+  margin: 0;
+  word-break: break-word;
+}
+
